@@ -1,0 +1,130 @@
+@font-face{font-family:Lexend;font-weight:300;font-display:swap;src:url(fuentes/lexend-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fuentes/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(fuentes/lexend-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light;--tinta:#26215c;--noche:#17133f;--v8:#3c3489;--v6:#534ab7;--v1:#cecbf6;--v05:#eeedfe;--lav:#b3acff;--nar:#ff9d61;--teja:#c4581a;--texto:#2c2c2c;--margen:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--texto);font:300 17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--v6);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;color:var(--tinta);text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em}
+h3{font-size:21px;line-height:1.3}
+.caja{max-width:1240px;margin:auto;padding-inline:var(--margen)}
+.saltar{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:var(--tinta);padding:12px 18px;border-radius:8px}
+.saltar:focus{top:12px}
+
+/* Portada: la planta del libro, de noche */
+.portada{background:var(--tinta);color:var(--v1)}
+.portada :focus-visible,.contacto :focus-visible{outline-color:var(--nar)}
+.portada a,.contacto a{color:#fff}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding-block:18px}
+.barra .marca{display:flex;align-items:center;min-height:44px}
+.barra ul{display:flex;flex-wrap:wrap;gap:0 26px}
+.barra li a{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+.barra li a:hover{text-decoration:underline}
+.heroe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:12px 28px;padding-top:8px}
+.heroe h1{color:#fff;font-size:clamp(42px,5.5vw,76px);line-height:1;letter-spacing:-.035em}
+.heroe .oficio{margin-top:20px;color:var(--lav);font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.3}
+.heroe .lema{margin-top:20px;max-width:34ch;font-size:18px}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.botones a{display:flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;font-weight:400;text-decoration:none;border:1px solid var(--lav)}
+.botones a:hover{background:var(--v8)}
+.botones a:first-child{background:var(--nar);border-color:var(--nar);color:var(--noche)}
+.botones a:first-child:hover{background:#ffb486}
+.planta{position:relative;margin-right:calc(var(--margen)*-.6)}
+.planta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cable{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 9;animation:viaja 4.5s linear 1}
+@keyframes viaja{from{stroke-dashoffset:270}}
+.sensor{fill:var(--nar);stroke:var(--noche);stroke-width:2}
+.foco{fill:none;stroke:var(--nar);stroke-width:5;opacity:0}
+.sale{stroke:var(--nar);opacity:0;animation:none}
+
+/* Tres maneras de decidir */
+.decidir{background:var(--noche);color:var(--v1);padding-block:36px 44px}
+.decidir fieldset{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 28px;align-items:start}
+.decidir legend{display:contents}
+.decidir h2{color:#fff;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:-.01em}
+.decidir small{display:block;margin-top:12px;font-size:15px}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opciones input{position:absolute;opacity:0;width:1px;height:1px}
+.opciones label{grid-row:1;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--v6);border-radius:25px;color:#fff;font-weight:400;cursor:pointer}
+.opciones label:hover{background:var(--v8)}
+.opciones input:checked+label{background:var(--lav);border-color:var(--lav);color:var(--noche)}
+.opciones input:focus-visible+label{outline:3px solid var(--nar);outline-offset:3px}
+.respuesta{grid-column:1/-1;grid-row:2;visibility:hidden;margin-top:12px}
+.respuesta b{display:block;margin-bottom:8px;color:#fff;font-weight:400;font-size:21px;line-height:1.4;text-wrap:balance}
+input:checked+label+.respuesta{visibility:visible}
+.portada:has(#regla:checked) .f-regla,.portada:has(#modelo:checked) .f-modelo,.portada:has(#agente:checked) .f-agente{opacity:1}
+.portada:has(#regla:checked) .sale.f-regla,.portada:has(#modelo:checked) .sale.f-modelo,.portada:has(#agente:checked) .sale.f-agente{animation:viaja 4.5s linear 1}
+
+/* Contenido */
+main>section{padding-block:clamp(60px,8vw,108px)}
+main>.portada{padding-block:0}
+.intro{max-width:62ch;margin-top:18px}
+.puntos{background:#f5f4fe radial-gradient(#d9d7f5 1.6px,transparent 1.8px) 0 0/32px 32px}
+
+.presenta{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:end}
+.presenta img{border-radius:10px}
+.clases{margin-top:44px;border-top:2px solid var(--tinta)}
+.clases li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 28px;padding-block:28px;border-bottom:1px solid var(--v1)}
+.clases span{display:block;margin-top:6px;color:var(--v6);font-size:16px;font-weight:400}
+
+.clases b{font-weight:400;color:var(--v6)}
+.clases p+p{margin-top:12px}
+
+.libro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.libro img{border-radius:10px;box-shadow:0 18px 34px -16px #26215c99}
+.libro p{margin-top:14px;max-width:58ch}
+.libro .firma{color:var(--v6);font-weight:400;font-size:16px}
+.libro .estado{color:var(--teja);font-weight:400;font-size:16px;margin-top:12px}
+.solo{margin-top:48px}
+.solo img{width:clamp(130px,24vw,290px)}
+.solo h3{font-size:clamp(26px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em}
+.solo h3 span{display:block;margin-top:12px;font-weight:300;font-size:max(18px,.55em);line-height:1.35;letter-spacing:0}
+.segundo{margin-top:60px}
+.segundo img{width:clamp(130px,24vw,290px);padding-inline:clamp(0px,4vw,48px);box-shadow:none}
+.segundo h3{font-size:clamp(23px,2.6vw,32px)}
+
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(28px,6vw,88px)}
+.dos ol,.dos ul{margin-top:32px}
+.anos li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 16px;padding-block:14px;border-top:1px solid var(--v1)}
+.anos time,.anos i{color:var(--v6);font-style:normal;font-weight:400;font-size:16px;line-height:1.7}
+.anos b,.obras b{font-weight:600;color:var(--tinta)}
+.obras li{padding-block:14px;border-top:1px solid var(--v1)}
+.obras a{display:inline-block;padding-block:3px}
+.proyectos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:36px}
+.proyectos p{margin-top:8px}
+
+.contacto{background:var(--tinta);color:var(--v1);padding-block:clamp(56px,7vw,92px) 28px}
+.contacto h2{color:#fff}
+.correo{display:inline-block;margin-top:22px;padding-block:6px;font-size:clamp(18px,3vw,32px);font-weight:400;overflow-wrap:anywhere}
+.contacto ul{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:20px}
+.contacto li a{display:flex;align-items:center;min-height:44px}
+.contacto small{display:block;margin-top:52px;font-size:15px}
+
+@media(max-width:860px){
+ .heroe,.decidir fieldset,.dos{grid-template-columns:minmax(0,1fr)}
+ .planta{margin-inline:-8px}
+ .clases li{grid-template-columns:minmax(0,1fr)}
+ .proyectos{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ body{font-size:16px}
+ .barra nav{flex:1 0 100%;min-width:100%}
+ .barra ul{gap:0 10px;justify-content:space-between}
+ .barra li a{font-size:15px}
+ .barra li:nth-child(4){display:none}
+ .solo{grid-template-columns:minmax(0,1fr)}
+ .solo img{width:190px}
+ .segundo img{width:150px;padding:0}
+ .presenta{grid-template-columns:minmax(0,1fr)}
+ .presenta img{width:190px}
+ .anos li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+@media print{.decidir,.planta,.barra ul{display:none}}
